@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tinterillo Pro - Contrato Gastronómico</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: auto; padding: 20px; background-color: #f4f4f4; }
+        .container { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .header { text-align: center; border-bottom: 2px solid #2c3e50; margin-bottom: 20px; padding-bottom: 10px; }
+        .header h1 { color: #2c3e50; margin: 0; text-transform: uppercase; font-size: 22px; }
+        .section-title { font-weight: bold; text-decoration: underline; margin-top: 20px; text-transform: uppercase; }
+        .input-group { margin-bottom: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        input { padding: 8px; border: 1px solid #ccc; border-radius: 4px; width: 100%; }
+        .btn-print { background: #27ae60; color: white; padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; width: 100%; margin-top: 20px; font-weight: bold; }
+        .btn-print:hover { background: #219150; }
+        @media print { .no-print { display: none; } body { background: white; } .container { box-shadow: none; border: none; padding: 0; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>CONTRATO DE PRESTACIÓN DE SERVICIOS PROFESIONALES</h1>
+        <p><strong>VIBRAS POSITIVAS - TINTERILLO PRO</strong></p>
+    </div>
+
+    <div class="no-print">
+        <h3>Panel de Edición (Datos del Negocio)</h3>
+        <div class="input-group">
+            <input type="text" id="nombreContratante" placeholder="Nombre Contratante (Carlos)">
+            <input type="text" id="idContratante" placeholder="Cédula Contratante">
+            <input type="text" id="nombreContratista" placeholder="Nombre Contratista (Mauricio)">
+            <input type="text" id="idContratista" placeholder="Cédula Contratista">
+            <input type="text" id="valor" value="5.000.000" placeholder="Valor del Contrato">
+            <input type="text" id="duracion" value="45" placeholder="Días de duración">
+        </div>
+        <button class="btn-print" onclick="window.print()">GENERAR E IMPRIMIR CONTRATO</button>
+        <hr>
+    </div>
+
+    <div id="contrato-final">
+        <p>En la ciudad de <strong>Caucasia, Antioquia</strong>, a los <span id="fecha"></span>, se suscribe el presente contrato entre:</p>
+        
+        <p><strong>EL CONTRATANTE:</strong> <span id="dispContratante">CARLOS [APELLIDO]</span>, identificado con C.C. No. <span id="dispIdC">__________</span>.</p>
+        <p><strong>EL CONTRATISTA:</strong> <span id="dispContratista">MAURICIO [APELLIDO]</span>, identificado con C.C. No. <span id="dispIdP">__________</span>.</p>
+
+        <p>Las partes acuerdan las siguientes cláusulas:</p>
+
+        <p class="section-title">PRIMERA. OBJETO:</p>
+        <p>El CONTRATISTA se obliga a prestar sus servicios de asesoría gastronómica y administrativa para el <strong>RESTAURANTE ABOCADO</strong>, que incluye: estandarización de recetas, control de inventarios, optimización de costos y capacitación de personal administrativo.</p>
+
+        <p class="section-title">SEGUNDA. DURACIÓN:</p>
+        <p>El término de ejecución será de <strong>CUARENTA Y CINCO (45) DÍAS</strong>, contados a partir de la firma del presente documento.</p>
+
+        <p class="section-title">TERCERA. HONORARIOS Y FORMA DE PAGO:</p>
+        <p>El valor total del contrato asciende a la suma de <strong>CINCO MILLONES DE PESOS M/CTE ($5.000.000)</strong>, los cuales serán pagados de forma libre de retenciones o descuentos adicionales por parte del CONTRATANTE.</p>
+
+        <p class="section-title">CUARTA. NATURALEZA DEL VÍNCULO:</p>
+        <p>El presente es un contrato de naturaleza <strong>CIVIL</strong>. No existe vínculo laboral, subordinación ni dependencia. [span_2](start_span)El CONTRATISTA actuará con total autonomía técnica y profesional[span_2](end_span).</p>
+
+        <p class="section-title">QUINTA. CONFIDENCIALIDAD:</p>
+        <p>El CONTRATISTA guardará absoluta reserva sobre las recetas, bases de datos y estrategias comerciales del Restaurante Abocado.</p>
+
+        <br><br><br>
+        <div style="display: flex; justify-content: space-between;">
+            <div>
+                __________________________<br>
+                <strong>EL CONTRATANTE</strong>
+            </div>
+            <div>
+                __________________________<br>
+                <strong>EL CONTRATISTA</strong>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Script para actualizar datos en tiempo real antes de imprimir
+    const inputs = ['nombreContratante', 'idContratante', 'nombreContratista', 'idContratista'];
+    inputs.forEach(id => {
+        document.getElementById(id).addEventListener('input', (e) => {
+            const displayId = id.replace('nombre', 'disp').replace('id', 'dispId');
+            document.getElementById(displayId).innerText = e.target.value.toUpperCase();
+        });
+    });
+    document.getElementById('fecha').innerText = new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
+</script>
+
+</body>
+</html>
